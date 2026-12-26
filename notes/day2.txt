@@ -1,1 +1,249 @@
-Learning Git branches 
+# Day 2 – Git and GitHub Commands
+
+## 1. GitHub Authentication
+
+### `winget install --id GitHub.cli -e`
+Installs GitHub CLI (`gh`) on Windows.
+It allows us to authenticate and interact with GitHub from CMD.
+
+### `gh --version`
+Checks whether GitHub CLI is installed correctly.
+Displays the installed version.
+
+### `gh auth login`
+Starts the GitHub authentication process.
+Follow the prompts and sign in to the GitHub account you want to use.
+
+### `gh auth status`
+Shows which GitHub account is currently authenticated.
+Use this to verify that you are using the correct account.
+
+### `gh auth logout`
+Logs out the currently authenticated GitHub account.
+Useful when you need to switch accounts.
+
+---
+
+## 2. Git Configuration
+
+### `git --version`
+Checks whether Git is installed.
+Displays the installed Git version.
+
+### `git config --global user.name "Your Name"`
+Sets your name for Git commits.
+Git uses this name to identify who created a commit.
+
+### `git config --global user.email "your-email@example.com"`
+Sets your email address for Git commits.
+Use the email associated with your GitHub account.
+
+### `git config --global --list`
+Displays your saved global Git configuration.
+Useful for checking your username and email.
+
+---
+
+## 3. Creating a Local Repository
+
+### `mkdir gsoc`
+Creates a new folder named `gsoc`.
+Useful for organizing your project files.
+
+### `cd gsoc`
+Moves the terminal into the `gsoc` folder.
+Commands will now run relative to this folder.
+
+### `git init`
+Initializes a new Git repository in the current folder.
+Git can now track changes to files in this project.
+
+### `git status`
+Displays the current state of the repository.
+Shows modified, staged, untracked files and the current branch.
+
+### `git branch -M main`
+Renames the current branch to `main`.
+This is commonly used to make `main` the primary branch.
+
+---
+
+## 4. Connecting to GitHub
+
+### `git remote add origin https://github.com/USERNAME/REPOSITORY.git`
+Connects your local repository to a GitHub repository.
+`origin` is the usual name given to the remote repository.
+
+### `git remote -v`
+Displays the remote repository URLs.
+Use it to check where your project will be pushed or pulled from.
+
+### `git remote set-url origin URL`
+Changes the URL of an existing remote named `origin`.
+Useful if the repository URL was entered incorrectly.
+
+---
+
+## 5. Adding Files to Git
+
+### `git add ReadME.md`
+Adds the specified file to the staging area.
+Git prepares this file to be included in the next commit.
+
+### `git add -A`
+Stages all new, modified and deleted files in the repository.
+Useful when you want to prepare all your changes for a commit.
+
+### `git status`
+Shows which files are staged and which are not.
+Always check this before committing.
+
+---
+
+## 6. Creating Commits
+
+### `git commit -m "Initial commit"`
+Creates a commit containing the staged changes.
+The message briefly describes what you changed.
+
+### `git log`
+Displays the commit history.
+Shows commit details, author information and dates.
+
+### `git log --oneline`
+Displays commit history in a compact format.
+Useful for quickly viewing previous commits.
+
+---
+
+## 7. Pushing Code to GitHub
+
+### `git push -u origin main`
+Uploads the local `main` branch to GitHub.
+The `-u` option sets the upstream branch, so future pushes can use `git push`.
+
+### `git push`
+Uploads your latest local commits to the connected remote branch.
+Use it after creating a new commit.
+
+---
+
+## 8. Downloading Changes from GitHub
+
+### `git fetch`
+Downloads new commits and branch information from the remote repository.
+It does not automatically merge those changes into your current branch.
+
+### `git pull`
+Downloads remote changes and integrates them into your current branch.
+Use it to update your local project with changes from GitHub.
+
+### `git clone URL`
+Downloads an existing GitHub repository to your computer.
+It creates a local folder containing the project and its Git history.
+
+---
+
+## 9. Working with Branches
+
+### `git branch`
+Lists the branches in your local repository.
+The asterisk (`*`) identifies your current branch.
+
+### `git branch feature-learning`
+Creates a new branch named `feature-learning`.
+It does not automatically switch to that branch.
+
+### `git switch -c day2-practice`
+Creates a new branch named `day2-practice` and switches to it.
+Useful for working on a feature without changing `main`.
+
+### `git switch main`
+Switches to the existing `main` branch.
+Use it when you want to return to the primary branch.
+
+### `git merge feature-learning`
+Merges the changes from `feature-learning` into your current branch.
+Usually, switch to `main` first if you want to merge the feature into `main`.
+
+---
+
+## 10. Checking Changes
+
+### `git diff`
+Shows changes that have not yet been staged.
+Useful for reviewing exactly what you modified.
+
+### `git diff --staged`
+Shows changes that are already in the staging area.
+Use it to review what will be included in your next commit.
+
+---
+
+## 11. Windows CMD File Commands
+
+### `mkdir notes`
+Creates a folder named `notes`.
+Useful for organizing project documentation.
+
+### `dir`
+Lists files and folders in the current directory.
+Use it to check whether a file or folder exists.
+
+### `type nul > day2.txt`
+Creates an empty file named `day2.txt`.
+If the file already exists, this command clears its contents.
+
+### `echo Hello Git > day2.txt`
+Writes text into `day2.txt`.
+The `>` symbol creates or overwrites the file.
+
+### `move day2.txt notes\day2.txt`
+Moves `day2.txt` into the `notes` folder.
+The destination path specifies the new location and filename.
+
+### `code .`
+Opens the current folder in Visual Studio Code.
+Requires the VS Code command-line launcher to be available.
+
+### `python hello.py`
+Runs the Python file named `hello.py`.
+The terminal must be in the folder containing the file, or you must provide its path.
+
+---
+
+## 12. Common Git Workflow
+
+Whenever you make changes to your project, follow this sequence:
+
+```cmd
+git status
+git add -A
+git status
+git commit -m "Describe your changes"
+git push
+```
+
+**What happens?**
+
+1. `git status` – Check what changed.
+2. `git add -A` – Stage all changes.
+3. `git status` – Verify staged files.
+4. `git commit -m "..."` – Save a snapshot locally.
+5. `git push` – Upload the commit to GitHub.
+
+---
+
+## Important Git Terms
+
+- **Working Directory:** Where you edit your project files.
+- **Staging Area:** Where you prepare changes before committing.
+- **Repository:** The project tracked by Git.
+- **Commit:** A saved snapshot of staged changes.
+- **Remote:** A repository hosted somewhere else, such as GitHub.
+- **Push:** Upload local commits to a remote repository.
+- **Pull:** Download and integrate remote changes.
+- **Branch:** An independent line of development.
+- **Merge:** Combines changes from one branch into another.
+
+**Remember:** Git tracks your project locally. GitHub hosts your repository online. They work together, but they are not the same thing
